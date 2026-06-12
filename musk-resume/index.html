@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>埃隆·马斯克 — 个人简历</title>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ========== CSS Reset & Base ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ========== Scrollbar ========== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+/* ========== Layout ========== */
+.wrapper { display: flex; min-height: 100vh; }
+
+/* ========== Sidebar Navigation (Desktop) ========== */
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: 240px; height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  z-index: 100;
+  display: flex; flex-direction: column;
+  padding: 32px 0;
+  transition: transform 0.3s ease;
+}
+.sidebar .logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800; font-size: 1.25rem;
+  color: #2563eb;
+  padding: 0 24px; margin-bottom: 8px;
+}
+.sidebar .logo-sub {
+  font-size: 0.7rem; color: #94a3b8;
+  padding: 0 24px 24px; letter-spacing: 1px; text-transform: uppercase;
+}
+.sidebar nav { flex: 1; overflow-y: auto; }
+.sidebar nav a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 24px;
+  font-size: 0.85rem; font-weight: 500;
+  color: #64748b;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  color: #2563eb;
+  background: #eff6ff;
+  border-left-color: #2563eb;
+  text-decoration: none;
+}
+.sidebar nav a i { width: 18px; text-align: center; font-size: 0.85rem; }
+
+/* ========== Main Content ========== */
+.main { flex: 1; margin-left: 240px; }
+.section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 40px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.section.visible { opacity: 1; transform: translateY(0); }
+.section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.75rem; font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-title i { color: #2563eb; font-size: 1.4rem; }
+.section-subtitle {
+  font-size: 0.9rem; color: #64748b;
+  margin-bottom: 32px;
+}
+.divider {
+  height: 1px; background: #e2e8f0;
+  margin: 0 40px 48px;
+}
+
+/* ========== Cards ========== */
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.06);
+}
+
+/* ========== Hero Section ========== */
+.hero {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 50%, #fef3c7 100%);
+  border-bottom: 1px solid #e2e8f0;
+  padding: 56px 40px;
+}
+.hero-inner { max-width: 900px; margin: 0 auto; }
+.hero-top { display: flex; align-items: center; gap: 28px; margin-bottom: 32px; }
+.hero-avatar {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 2.4rem; font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(37,99,235,0.25);
+}
+.hero-text h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.6rem; font-weight: 800;
+  color: #0f172a; line-height: 1.2;
+}
+.hero-text .tagline {
+  font-size: 1.05rem; color: #475569;
+  margin-top: 4px;
+}
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 14px; padding: 18px;
+  text-align: center;
+}
+.hero-stat .num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2rem; font-weight: 700;
+  color: #2563eb;
+}
+.hero-stat .label {
+  font-size: 0.78rem; color: #64748b;
+  margin-top: 2px;
+}
+
+/* ========== Info Grid ========== */
+.info-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+}
+.info-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.info-icon {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  background: #eff6ff;
+  display: flex; align-items: center; justify-content: center;
+  color: #2563eb; font-size: 1rem;
+  flex-shrink: 0;
+}
+.info-label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+.info-value { font-size: 0.95rem; font-weight: 600; color: #1e293b; margin-top: 2px; }
+
+/* ========== Education ========== */
+.edu-card {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 20px;
+}
+.edu-icon {
+  width: 50px; height: 50px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.edu-icon.gold { background: #fef3c7; color: #d97706; }
+.edu-icon.blue { background: #dbeafe; color: #2563eb; }
+.edu-icon.gray { background: #f1f5f9; color: #64748b; }
+.edu-info .school { font-weight: 700; font-size: 1rem; color: #0f172a; }
+.edu-info .degree { font-size: 0.88rem; color: #475569; margin-top: 2px; }
+.edu-info .period { font-size: 0.8rem; color: #94a3b8; margin-top: 4px; }
+.edu-info .note { font-size: 0.82rem; color: #2563eb; margin-top: 4px; font-weight: 500; }
+
+/* ========== Timeline ========== */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 7px; top: 0; bottom: 0;
+  width: 2px; background: #e2e8f0;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 28px;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-dot {
+  position: absolute; left: -32px; top: 6px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #2563eb;
+  z-index: 1;
+}
+.timeline-year {
+  font-size: 0.75rem; font-weight: 600;
+  color: #ffffff;
+  background: #2563eb;
+  border-radius: 6px;
+  padding: 2px 10px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.timeline-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.timeline-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.timeline-card h3 {
+  font-size: 1.05rem; font-weight: 700; color: #0f172a;
+  display: flex; align-items: center; gap: 8px;
+}
+.timeline-card h3 i { color: #2563eb; font-size: 0.95rem; }
+.timeline-card .role { font-size: 0.85rem; color: #2563eb; font-weight: 600; margin-top: 4px; }
+.timeline-card .desc { font-size: 0.88rem; color: #475569; margin-top: 8px; }
+.timeline-card .achievement {
+  font-size: 0.82rem; color: #059669;
+  background: #f0fdf4; border-radius: 8px;
+  padding: 8px 12px; margin-top: 10px;
+  font-weight: 500;
+}
+
+/* ========== Achievements ========== */
+.achieve-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+}
+.achieve-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.achieve-year {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 1rem;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 10px;
+  padding: 8px 12px;
+  flex-shrink: 0;
+}
+.achieve-text { font-size: 0.88rem; color: #475569; line-height: 1.6; }
+.achieve-text strong { color: #0f172a; }
+
+/* ========== Data Cards ========== */
+.data-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.data-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px 18px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transition: transform 0.2s ease;
+}
+.data-card:hover { transform: translateY(-4px); }
+.data-card .data-icon {
+  font-size: 1.6rem; margin-bottom: 10px;
+}
+.data-card .data-icon.rocket { color: #2563eb; }
+.data-card .data-icon.car { color: #059669; }
+.data-card .data-icon.satellite { color: #7c3aed; }
+.data-card .data-icon.build { color: #d97706; }
+.data-card .data-number {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2rem; font-weight: 700;
+  color: #0f172a;
+}
+.data-card .data-label {
+  font-size: 0.78rem; color: #64748b; margin-top: 4px;
+}
+.data-card .data-sub {
+  font-size: 0.72rem; color: #94a3b8; margin-top: 2px;
+}
+
+/* ========== Progress Bars ========== */
+.progress-list { display: flex; flex-direction: column; gap: 20px; }
+.progress-item {}
+.progress-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 6px;
+}
+.progress-name { font-weight: 600; font-size: 0.9rem; color: #1e293b; }
+.progress-value { font-size: 0.85rem; font-weight: 700; color: #2563eb; }
+.progress-bar {
+  height: 12px;
+  background: #f1f5f9;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  width: 0%;
+  transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.progress-fill.space { background: linear-gradient(90deg, #2563eb, #7c3aed); }
+.progress-fill.tesla { background: linear-gradient(90deg, #dc2626, #f97316); }
+.progress-fill.neural { background: linear-gradient(90deg, #7c3aed, #ec4899); }
+.progress-fill.boring { background: linear-gradient(90deg, #64748b, #94a3b8); }
+.progress-fill.twitter { background: linear-gradient(90deg, #0f172a, #334155); }
+.progress-fill.xai { background: linear-gradient(90deg, #059669, #10b981); }
+.progress-fill.solar { background: linear-gradient(90deg, #d97706, #fbbf24); }
+
+/* ========== Tags ========== */
+.tag-cloud {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.tag {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 0.85rem; font-weight: 500;
+  color: #475569;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+.tag:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+/* ========== Quotes ========== */
+.quote-list { display: flex; flex-direction: column; gap: 16px; }
+.quote-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #2563eb;
+  border-radius: 0 14px 14px 0;
+  padding: 20px 24px;
+}
+.quote-text {
+  font-size: 1rem; font-style: italic;
+  color: #334155; line-height: 1.7;
+}
+.quote-text::before { content: '"'; color: #2563eb; font-weight: 700; }
+.quote-text::after { content: '"'; color: #2563eb; font-weight: 700; }
+.quote-source {
+  font-size: 0.8rem; color: #94a3b8; margin-top: 8px;
+  text-align: right;
+}
+
+/* ========== Footer ========== */
+.footer {
+  text-align: center;
+  padding: 32px 40px;
+  font-size: 0.78rem; color: #94a3b8;
+  border-top: 1px solid #e2e8f0;
+  margin-left: 240px;
+}
+
+/* ========== Mobile Menu Button ========== */
+.mobile-toggle {
+  display: none;
+  position: fixed; top: 12px; left: 12px;
+  z-index: 200;
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  align-items: center; justify-content: center;
+  font-size: 1.1rem; color: #1e293b;
+  cursor: pointer;
+}
+.mobile-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 90;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1024px) {
+  .data-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .mobile-toggle { display: flex; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .mobile-overlay.open { display: block; }
+  .main { margin-left: 0; }
+  .section { padding: 36px 20px; }
+  .hero { padding: 40px 20px; padding-top: 70px; }
+  .hero-top { flex-direction: column; text-align: center; }
+  .hero-text h1 { font-size: 2rem; }
+  .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .hero-stat .num { font-size: 1.5rem; }
+  .info-grid { grid-template-columns: 1fr; }
+  .achieve-grid { grid-template-columns: 1fr; }
+  .data-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Toggle -->
+<button class="mobile-toggle" id="mobileToggle" aria-label="菜单">
+  <i class="fas fa-bars"></i>
+</button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<div class="wrapper">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">Elon Musk</div>
+    <div class="logo-sub">个人简历</div>
+    <nav id="sidebarNav">
+      <a href="#hero"><i class="fas fa-home"></i> 首页概览</a>
+      <a href="#info"><i class="fas fa-user"></i> 基本信息</a>
+      <a href="#education"><i class="fas fa-graduation-cap"></i> 教育背景</a>
+      <a href="#career"><i class="fas fa-briefcase"></i> 职业经历</a>
+      <a href="#achievements"><i class="fas fa-trophy"></i> 核心成就</a>
+      <a href="#data"><i class="fas fa-chart-bar"></i> 数据概览</a>
+      <a href="#valuation"><i class="fas fa-chart-pie"></i> 公司估值</a>
+      <a href="#skills"><i class="fas fa-cogs"></i> 技能标签</a>
+      <a href="#quotes"><i class="fas fa-quote-right"></i> 经典语录</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section class="hero section" id="hero">
+      <div class="hero-inner">
+        <div class="hero-top">
+          <div class="hero-avatar">EM</div>
+          <div class="hero-text">
+            <h1>埃隆·马斯克</h1>
+            <p class="tagline">工程师 · 企业家 · 太空探索先锋 · 电动车革命领导者</p>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num" data-count="1971">0</div>
+            <div class="label">出生年份</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" data-count="9">0</div>
+            <div class="label">创办公司</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" data-count="30">0</div>
+            <div class="label">创业年数</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Basic Info Section -->
+    <section class="section" id="info">
+      <h2 class="section-title"><i class="fas fa-user"></i> 个人基本信息</h2>
+      <p class="section-subtitle">关于马斯克的基础个人资料</p>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-id-badge"></i></div>
+          <div>
+            <div class="info-label">全名</div>
+            <div class="info-value">Elon Reeve Musk（埃隆·里夫·马斯克）</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-calendar"></i></div>
+          <div>
+            <div class="info-label">出生日期</div>
+            <div class="info-value">1971年6月28日</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <div class="info-label">出生地</div>
+            <div class="info-value">南非比勒陀利亚</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-flag"></i></div>
+          <div>
+            <div class="info-label">国籍</div>
+            <div class="info-value">南非 / 加拿大 / 美国</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-city"></i></div>
+          <div>
+            <div class="info-label">现居地</div>
+            <div class="info-value">德克萨斯州，奥斯汀</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-ring"></i></div>
+          <div>
+            <div class="info-label">配偶</div>
+            <div class="info-value">格蕾丝·梅伦·马斯克（现任）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section" id="education">
+      <h2 class="section-title"><i class="fas fa-graduation-cap"></i> 教育背景</h2>
+      <p class="section-subtitle">从南非到北美，知识改变命运</p>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card edu-card">
+          <div class="edu-icon gold"><i class="fas fa-school"></i></div>
+          <div class="edu-info">
+            <div class="school">女王大学（Queen's University）</div>
+            <div class="degree">理科课程 · 物理学、经济学</div>
+            <div class="period"><i class="far fa-calendar"></i> 1988 – 1990</div>
+            <div class="note"><i class="fas fa-info-circle"></i> 17岁赴加拿大，通过旁听课程完成前期学业</div>
+          </div>
+        </div>
+        <div class="card edu-card">
+          <div class="edu-icon blue"><i class="fas fa-university"></i></div>
+          <div class="edu-info">
+            <div class="school">宾夕法尼亚大学（University of Pennsylvania）</div>
+            <div class="degree">文学学士（经济学）· 理学学士（物理学）</div>
+            <div class="period"><i class="far fa-calendar"></i> 1992 – 1995</div>
+            <div class="note"><i class="fas fa-medal"></i> 获两项本科学位，Wharton 商学院杰出毕业生</div>
+          </div>
+        </div>
+        <div class="card edu-card">
+          <div class="edu-icon gray"><i class="fas fa-times-circle"></i></div>
+          <div class="edu-info">
+            <div class="school">斯坦福大学（Stanford University）</div>
+            <div class="degree">博士研究生（可再生能源/材料科学）</div>
+            <div class="period"><i class="far fa-calendar"></i> 1995 年入学，2天后退学</div>
+            <div class="note"><i class="fas fa-fire"></i> 看到互联网泡沫机遇，辍学创立 Zip2 开启创业生涯</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Timeline Section -->
+    <section class="section" id="career">
+      <h2 class="section-title"><i class="fas fa-briefcase"></i> 职业经历</h2>
+      <p class="section-subtitle">从软件到火箭，改变多个行业的传奇旅程</p>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1995 – 1999</div>
+          <div class="timeline-card">
+            <h3><i class="fas fa-globe"></i> Zip2</h3>
+            <div class="role">联合创始人 &amp; CTO</div>
+            <div class="desc">为《纽约时报》等媒体开发城市指南商业地图软件平台。</div>
+            <div class="achievement"><i class="fas fa-check-circle"></i> 1999年以 3.07 亿美元卖给 Compaq，首次创业成功</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1999 – 2002</div>
+          <div class="timeline-card">
+            <h3><i class="fas fa-money-bill-wave"></i> X.com → PayPal</h3>
+            <div class="role">联合创始人 &amp; CEO</div>
+            <div class="desc">创立在线银行与支付服务公司 X.com，后与 Confinity 合并成为 PayPal。</div>
+            <div class="achievement"><i class="fas fa-check-circle"></i> 2002年以 15 亿美元被 eBay 收购，马斯克获约 1.65 亿美元</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2002 – 至今</div>
+          <div class="timeline-card">
+            <h3><i class="fas fa-rocket"></i> SpaceX（太空探索技术公司）</h3>
+            <div class="role">创始人 &amp; CEO &amp; CTO</div>
+            <div class="desc">致力于降低太空运输成本，实现人类移民火星的宏大愿景。</div>
+            <div class="achievement"><i class="fas fa-star"></i> 猎鹰9号首次可回收火箭（2015）· 星舰（Starship）· 龙飞船载人任务 · Starlink 卫星互联网</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2004 – 至今</div>
+          <div class="timeline-card">
+            <h3><i class="fas fa-car"></i> Tesla（特斯拉）</h3>
+            <div class="role">产品副总裁 → CEO</div>
+            <div class="desc">加速世界向可持续能源转变，引领全球电动车革命。</div>
+            <div class="achievement"><i class="fas fa-star"></i> Model S/X/3/Y/Cybertruck/Semi 全线产品 · 全球最大电动车企 · FSD 自动驾驶</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2006 – 至今</div>
+          <div class="timeline-card">
+            <h3><i class="fas fa-solar-panel"></i> SolarCity</h3>
+            <div class="role">董事长 &amp; 共同创始人</div>
+            <div class="desc">为家庭和企业提供太阳能电力系统和储能解决方案。</div>
+            <div class="achievement"><i class="fas fa-check-circle"></i> 美国第二大太阳能供应商，2016年被 Tesla 以 26 亿美元收购</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2016 – 至今</div>
+          <div class="timeline-card">
+            <h3><i class="fas fa-mountain"></i> The Boring Company</h3>
+            <div class="role">创始人</div>
+            <div class="desc">通过隧道挖掘解决城市交通拥堵问题。</div>
+            <div class="achievement"><i class="fas fa-check-circle"></i> Las Vegas 会议中心地下隧道环线已投入运营</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2016 – 至今</div>
+          <div class="timeline-card">
+            <h3><i class="fas fa-brain"></i> Neuralink</h3>
+            <div class="role">联合创始人 &amp; CEO</div>
+            <div class="desc">开发高带宽脑机接口，实现人脑与人工智能的深度融合。</div>
+            <div class="achievement"><i class="fas fa-star"></i> 已完成首批人类植入试验，瘫痪患者可通过意念操控设备</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2022 – 至今</div>
+          <div class="timeline-card">
+            <h3><i class="fas fa-xmark"></i> X（原 Twitter）</h3>
+            <div class="role">所有者 &amp; CEO &amp; 架构师</div>
+            <div class="desc">以 440 亿美元收购推特，后全面重构并更名为 X，打造万能应用。</div>
+            <div class="achievement"><i class="fas fa-star"></i> 平台内容审核改革 · X 支付系统 · 视频与语音通话功能上线</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2023 – 至今</div>
+          <div class="timeline-card">
+            <h3><i class="fas fa-microchip"></i> xAI</h3>
+            <div class="role">创始人</div>
+            <div class="desc">探索人类真相的人工智能公司，开发大型语言模型 Grok。</div>
+            <div class="achievement"><i class="fas fa-star"></i> Grok 大模型已集成于 X 平台，向用户提供 AI 助手服务</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section" id="achievements">
+      <h2 class="section-title"><i class="fas fa-trophy"></i> 核心成就与里程碑</h2>
+      <p class="section-subtitle">2008 年至 2025 年的关键历史时刻</p>
+      <div class="achieve-grid">
+        <div class="achieve-item">
+          <div class="achieve-year">2008</div>
+          <div class="achieve-text"><strong>猎鹰1号成为首个私人液氧/煤油火箭</strong>进入地球轨道，SpaceX 濒临破产后获得关键合同。</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-year">2010</div>
+          <div class="achieve-text"><strong>Tesla Roadster 上市</strong>，首款量产插电式电动跑车，零百加速 3.9 秒。</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-year">2012</div>
+          <div class="achieve-text"><strong>龙飞船成为首个抵达国际空间站的商业飞船</strong>，开创航天商业化新纪元。</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-year">2015</div>
+          <div class="achieve-text"><strong>猎鹰9号首次成功垂直着陆回收</strong>，可重复使用火箭梦想照进现实。</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-year">2017</div>
+          <div class="achieve-text"><strong>Tesla Model 3 大规模量产</strong>，成为史上最畅销电动车之一。Neuralink 公司成立。</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-year">2019</div>
+          <div class="achieve-text"><strong>星链（Starlink）首批卫星组网</strong>，向全球偏远地区提供高速互联网服务。</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-year">2020</div>
+          <div class="achieve-text"><strong>载人龙飞船首飞</strong>，将 NASA 宇航员送入空间站，美国 9 年内首次本土载人航天。</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-year">2021</div>
+          <div class="achieve-text"><strong>Tesla 市值突破 1 万亿美元</strong>，成为全球最有价值车企。马斯克登上《时代》封面。</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-year">2022</div>
+          <div class="achieve-text"><strong>以 440 亿美元收购 Twitter</strong>，更名为 X，自称"万物应用"。</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-year">2023</div>
+          <div class="achieve-text"><strong>xAI 成立并发布 Grok 大模型</strong>，Starship 巨型火箭在博卡奇卡进行首次试飞。</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-year">2024</div>
+          <div class="achieve-text"><strong>Tesla Optimus 人形机器人亮相</strong>，Cybertruck 全面交付，Neuralink 人类植入手术成功。</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-year">2025</div>
+          <div class="achieve-text"><strong>Starship 完成多次轨道级试飞</strong>，xAI Grok 持续进化，马斯克入选《时代》年度人物。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Visualization Section -->
+    <section class="section" id="data">
+      <h2 class="section-title"><i class="fas fa-chart-bar"></i> 数据概览</h2>
+      <p class="section-subtitle">关键运营数据的最新统计</p>
+      <div class="data-grid">
+        <div class="data-card">
+          <div class="data-icon rocket"><i class="fas fa-rocket"></i></div>
+          <div class="data-number" data-count="400" data-suffix="+">0</div>
+          <div class="data-label">火箭发射次数</div>
+          <div class="data-sub">猎鹰9号累计发射</div>
+        </div>
+        <div class="data-card">
+          <div class="data-icon car"><i class="fas fa-car-side"></i></div>
+          <div class="data-number" data-count="6" data-prefix="" data-suffix="M+">0</div>
+          <div class="data-label">电动车交付总量</div>
+          <div class="data-sub">Tesla 累计交付</div>
+        </div>
+        <div class="data-card">
+          <div class="data-icon satellite"><i class="fas fa-satellite"></i></div>
+          <div class="data-number" data-count="8000" data-suffix="+">0</div>
+          <div class="data-label">Starlink 卫星数</div>
+          <div class="data-sub">在轨运行卫星</div>
+        </div>
+        <div class="data-card">
+          <div class="data-icon build"><i class="fas fa-hard-hat"></i></div>
+          <div class="data-number" data-count="50000" data-suffix="+">0</div>
+          <div class="data-label">全球员工数</div>
+          <div class="data-sub">各企业员工总计</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valuation Section -->
+    <section class="section" id="valuation">
+      <h2 class="section-title"><i class="fas fa-chart-pie"></i> 公司估值</h2>
+      <p class="section-subtitle">主要企业最新市场估值对比</p>
+      <div class="card">
+        <div class="progress-list">
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-name"><i class="fas fa-rocket"></i>&nbsp; SpaceX</span>
+              <span class="progress-value">约 3,500 亿美元</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill space" data-width="95"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-name"><i class="fas fa-car"></i>&nbsp; Tesla</span>
+              <span class="progress-value">约 1,200 亿美元</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill tesla" data-width="35"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-name"><i class="fas fa-xmark"></i>&nbsp; X（Twitter）</span>
+              <span class="progress-value">约 500 亿美元</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill twitter" data-width="15"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-name"><i class="fas fa-brain"></i>&nbsp; Neuralink</span>
+              <span class="progress-value">约 50 亿美元</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill neural" data-width="6"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-name"><i class="fas fa-microchip"></i>&nbsp; xAI</span>
+              <span class="progress-value">约 500 亿美元</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill xai" data-width="14"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-name"><i class="fas fa-mountain"></i>&nbsp; The Boring Company</span>
+              <span class="progress-value">约 20 亿美元</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill boring" data-width="3"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-name"><i class="fas fa-solar-panel"></i>&nbsp; Tesla Energy (含 SolarCity)</span>
+              <span class="progress-value">约 200 亿美元</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill solar" data-width="8"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <h2 class="section-title"><i class="fas fa-cogs"></i> 技能标签云</h2>
+      <p class="section-subtitle">跨领域综合能力矩阵</p>
+      <div class="tag-cloud">
+        <span class="tag">编程语言 (Python / C / Lisp)</span>
+        <span class="tag">火箭工程设计</span>
+        <span class="tag">电动车工程</span>
+        <span class="tag">商业战略</span>
+        <span class="tag">第一性原理思维</span>
+        <span class="tag">产品管理</span>
+        <span class="tag">系统工程</span>
+        <span class="tag">机械工程</span>
+        <span class="tag">材料科学</span>
+        <span class="tag">人工智能</span>
+        <span class="tag">机器学习</span>
+        <span class="tag">脑机接口</span>
+        <span class="tag">卫星通信</span>
+        <span class="tag">可再生能源</span>
+        <span class="tag">隧道工程</span>
+        <span class="tag">项目管理</span>
+        <span class="tag">品牌营销</span>
+        <span class="tag">公众演讲</span>
+        <span class="tag">风险投资</span>
+        <span class="tag">组织管理</span>
+        <span class="tag">自动化与机器人</span>
+        <span class="tag">空间推进系统</span>
+        <span class="tag">金融科技</span>
+        <span class="tag">太阳能系统设计</span>
+      </div>
+    </section>
+
+    <!-- Quotes Section -->
+    <section class="section" id="quotes">
+      <h2 class="section-title"><i class="fas fa-quote-right"></i> 经典语录</h2>
+      <p class="section-subtitle">马斯克的智慧箴言</p>
+      <div class="quote-list">
+        <div class="quote-card">
+          <div class="quote-text">当某件事足够重要时，即使胜算不高，你也应该去做。</div>
+          <div class="quote-source">—— 关于 SpaceX 的创业哲学</div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-text">我是一个用第一性原理思考的人。我会把事物 boil down 到最基础的真理，然后从那里开始推理。</div>
+          <div class="quote-source">—— Forbes 访谈</div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-text">如果生活中没有危险到你每分钟都可能死亡的程度，那你就没有足够冒险。</div>
+          <div class="quote-source">—— Business Insider</div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-text">我希望在死的时候尽可能聪明，而不是富有。因为聪明是你可以带走的唯一东西。</div>
+          <div class="quote-source">—— TED 演讲</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>本页面仅供信息展示，数据来源于公开报道 · 2025 年整理 · Powered by ❤️</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+/* ========== Mobile Menu ========== */
+const mobileToggle = document.getElementById('mobileToggle');
+const sidebar = document.getElementById('sidebar');
+const mobileOverlay = document.getElementById('mobileOverlay');
+
+mobileToggle.addEventListener('click', function() {
+  sidebar.classList.toggle('open');
+  mobileOverlay.classList.toggle('open');
+  const icon = this.querySelector('i');
+  icon.classList.toggle('fa-bars');
+  icon.classList.toggle('fa-times');
+});
+mobileOverlay.addEventListener('click', function() {
+  sidebar.classList.remove('open');
+  mobileOverlay.classList.remove('open');
+  const icon = mobileToggle.querySelector('i');
+  icon.classList.add('fa-bars');
+  icon.classList.remove('fa-times');
+});
+
+/* Close mobile menu on nav click */
+document.querySelectorAll('.sidebar nav a').forEach(function(link) {
+  link.addEventListener('click', function() {
+    if (window.innerWidth <= 768) {
+      sidebar.classList.remove('open');
+      mobileOverlay.classList.remove('open');
+      const icon = mobileToggle.querySelector('i');
+      icon.classList.add('fa-bars');
+      icon.classList.remove('fa-times');
+    }
+  });
+});
+
+/* ========== Active Nav Highlighting ========== */
+const sections = document.querySelectorAll('.section, .hero');
+const navLinks = document.querySelectorAll('.sidebar nav a');
+
+function updateActiveNav() {
+  let current = '';
+  sections.forEach(function(section) {
+    var sectionTop = section.offsetTop - 120;
+    if (window.scrollY >= sectionTop) {
+      current = section.getAttribute('id');
+    }
+  });
+  navLinks.forEach(function(link) {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+}
+window.addEventListener('scroll', updateActiveNav);
+updateActiveNav();
+
+/* ========== Scroll Reveal Animation ========== */
+var revealObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.section').forEach(function(sec) {
+  revealObserver.observe(sec);
+});
+
+/* ========== Number Counting Animation ========== */
+var countObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      animateCount(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-count]').forEach(function(el) {
+  countObserver.observe(el);
+});
+
+function animateCount(el) {
+  var target = parseInt(el.dataset.count, 10);
+  var prefix = el.dataset.prefix || '';
+  var suffix = el.dataset.suffix || '';
+  var duration = 1800;
+  var start = 0;
+  var startTime = null;
+
+  function step(timestamp) {
+    if (!startTime) startTime = timestamp;
+    var progress = Math.min((timestamp - startTime) / duration, 1);
+    // Ease out cubic
+    var eased = 1 - Math.pow(1 - progress, 3);
+    var current = Math.floor(eased * target);
+    el.textContent = prefix + current.toLocaleString() + suffix;
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      el.textContent = prefix + target.toLocaleString() + suffix;
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+/* ========== Progress Bar Animation ========== */
+var progressObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      var width = entry.target.dataset.width;
+      setTimeout(function() {
+        entry.target.style.width = width + '%';
+      }, 200);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.progress-fill').forEach(function(el) {
+  progressObserver.observe(el);
+});
+</script>
+</body>
+</html>
